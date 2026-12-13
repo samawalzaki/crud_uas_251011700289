@@ -131,9 +131,9 @@
                 <div class="col-md-4 col-lg-3">
                     <div class="card menu-card shadow-sm h-100">
 
-                        <img src="{{ asset('storage/'.$minuman->gambar) }}"
-                             class="card-img-top"
-                             alt="{{ $minuman->nama_minuman }}">
+                       <img src="{{ asset($minuman->gambar) }}"
+                        class="card-img-top"
+                        alt="{{ $minuman->nama_minuman }}">
 
                         <div class="card-body">
 

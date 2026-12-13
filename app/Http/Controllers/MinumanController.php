@@ -8,18 +8,15 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class MinumanController extends Controller
 {
-
     public function publicIndex()
     {
         $minumans = Minuman::all();
-
         return view('koleksi', compact('minumans'));
     }
-    
+
     public function index()
     {
         $minumans = Minuman::all();
-
         return view('minuman.index', compact('minumans'));
     }
 
@@ -38,10 +35,12 @@ class MinumanController extends Controller
             'ukuran' => 'required|string|max:100',
         ]);
 
-        $gambar = $request->file('gambar')->store('minuman', 'public');
+        $namaGambar = $request->file('gambar')->hashName();
+
+        $request->file('gambar')->move(public_path('minuman'), $namaGambar);
 
         Minuman::create([
-            'gambar' => $gambar,
+            'gambar' => 'minuman/' . $namaGambar,
             'nama_minuman' => $request->nama_minuman,
             'jenis' => $request->jenis,
             'harga' => $request->harga,
@@ -55,7 +54,6 @@ class MinumanController extends Controller
     public function edit(string $id)
     {
         $minuman = Minuman::findOrFail($id);
-
         return view('minuman.edit', compact('minuman'));
     }
 
@@ -79,8 +77,11 @@ class MinumanController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')
-                ->store('minuman', 'public');
+            $namaGambar = $request->file('gambar')->hashName();
+
+            $request->file('gambar')->move(public_path('minuman'), $namaGambar);
+
+            $data['gambar'] = 'minuman/' . $namaGambar;
         }
 
         $minuman->update($data);
@@ -92,20 +93,17 @@ class MinumanController extends Controller
     public function destroy(string $id)
     {
         $minuman = Minuman::findOrFail($id);
-
         $minuman->delete();
 
         return redirect()->route('minuman.index')
             ->with('success', 'Data minuman berhasil dihapus.');
     }
 
-        public function exportPdf()
+    public function exportPdf()
     {
         $minumans = Minuman::all();
-
         $pdf = Pdf::loadView('minuman.pdf', compact('minumans'));
 
         return $pdf->download('laporan-data-minuman.pdf');
     }
-
 }

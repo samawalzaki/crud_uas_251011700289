@@ -59,10 +59,14 @@
                     <td>{{ $minuman->id }}</td>
 
                     <td>
-                        @if(file_exists(storage_path('app/public/' . $minuman->gambar)))
-                            <img src="{{ storage_path('app/public/' . $minuman->gambar) }}">
+                        @php
+                        $pathGambar = public_path($minuman->gambar);
+                        @endphp
+
+                        @if(file_exists($pathGambar))
+                        <img src="{{ $pathGambar }}">
                         @else
-                            Gambar tidak tersedia
+                        Gambar tidak tersedia
                         @endif
                     </td>
 

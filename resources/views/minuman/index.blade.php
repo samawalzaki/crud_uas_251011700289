@@ -186,10 +186,9 @@
                                     <td>{{ $minuman->id }}</td>
 
                                     <td>
-                                        <img
-                                            src="{{ asset('storage/'.$minuman->gambar) }}"
-                                            class="gambar-minuman"
-                                            alt="Gambar Minuman">
+                                        <img src="{{ asset($minuman->gambar) }}"
+                                            width="100"
+                                            alt="{{ $minuman->nama_minuman }}">
                                     </td>
 
                                     <td>{{ $minuman->nama_minuman }}</td>

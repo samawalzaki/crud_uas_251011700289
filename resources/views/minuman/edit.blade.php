@@ -38,8 +38,8 @@
                     <label class="form-label">Gambar Minuman</label>
 
                     <div class="mb-2">
-                        <img src="{{ asset('storage/'.$minuman->gambar) }}"
-                             width="120" alt="Gambar Minuman">
+                        <img src="{{ asset($minuman->gambar) }}"
+                            width="120" alt="Gambar Minuman">
                     </div>
 
                     <input type="file" name="gambar" class="form-control" accept="image/*">
