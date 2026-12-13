@@ -37,10 +37,10 @@ class MinumanController extends Controller
 
         $namaGambar = $request->file('gambar')->hashName();
 
-        $request->file('gambar')->move(public_path('minuman'), $namaGambar);
+        $request->file('gambar')->move(public_path('uploads/minuman'), $namaGambar);
 
         Minuman::create([
-            'gambar' => 'minuman/' . $namaGambar,
+            'gambar' => 'uploads/minuman/' . $namaGambar,
             'nama_minuman' => $request->nama_minuman,
             'jenis' => $request->jenis,
             'harga' => $request->harga,
@@ -79,9 +79,9 @@ class MinumanController extends Controller
         if ($request->hasFile('gambar')) {
             $namaGambar = $request->file('gambar')->hashName();
 
-            $request->file('gambar')->move(public_path('minuman'), $namaGambar);
+            $request->file('gambar')->move(public_path('uploads/minuman'), $namaGambar);
 
-            $data['gambar'] = 'minuman/' . $namaGambar;
+            $data['gambar'] = 'uploads/minuman/' . $namaGambar;
         }
 
         $minuman->update($data);
